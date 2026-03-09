@@ -47,6 +47,36 @@ Hi have a look at program.md and let's kick off a new experiment! let's do the s
 
 The `program.md` file is essentially a super lightweight "skill".
 
+### Claude Code (Recommended)
+
+Claude Code works best with autoresearch due to its native support for long-running autonomous loops. Simply run:
+
+```bash
+claude --dangerously-skip-permissions
+```
+
+Then prompt it to start the experiment loop. Claude Code will continue running autonomously until you interrupt it.
+
+### Codex / Other Agents
+
+**Note:** Codex (and some other AI agents) may stop after completing a task rather than continuing the experiment loop autonomously. This is a limitation of how these agents handle long-running workflows.
+
+**Workaround for Codex:** You can run Codex in a loop to automatically restart it:
+
+```bash
+while true; do
+    codex exec --dangerously-bypass-approvals-and-sandbox "have a look at program.md and kick off a new experiment loop" 2>&1 | tee -a agent.log
+    sleep 1
+done
+```
+
+This approach has trade-offs:
+- ✅ Experiments will run continuously
+- ❌ You lose interactivity (can't observe or intervene mid-run)
+- ❌ Agent context is reset between restarts
+
+**Recommendation:** For the best autonomous research experience, use Claude Code which supports continuous operation natively.
+
 ## Project structure
 
 ```
